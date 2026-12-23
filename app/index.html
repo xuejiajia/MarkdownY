@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-code-theme="onedark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mdy-token" content="__MDY_TOKEN__">
+  <title>MarkdownY - Windows Markdown 编辑器</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部主菜单与操作栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="icon-btn" title="切换侧边栏 (Ctrl+B)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-logo">M↓</span>
+          <span class="brand-name">MarkdownY</span>
+        </div>
+        <div class="top-divider"></div>
+        <div class="menu-actions">
+          <button id="btn-new" class="top-btn" title="新建文档 (Ctrl+N)">新建</button>
+          <button id="btn-open" class="top-btn" title="打开文件 (Ctrl+O)">打开</button>
+          <button id="btn-open-folder" class="top-btn" title="打开文件夹工作区 (Ctrl+Shift+O)">工作区</button>
+          <button id="btn-save" class="top-btn" title="保存 (Ctrl+S)">保存</button>
+          <button id="btn-save-as" class="top-btn" title="另存为 (Ctrl+Shift+S)">另存为</button>
+          <div class="dropdown">
+            <button id="btn-export-menu" class="top-btn" title="导出文档">导出 ▾</button>
+            <div id="export-dropdown" class="dropdown-menu hidden">
+              <button id="btn-export-html" class="dropdown-item">导出为独立 HTML (.html)</button>
+              <button id="btn-print-pdf" class="dropdown-item">打印 / 导出 PDF (Ctrl+P)</button>
+              <button id="btn-copy-html" class="dropdown-item">复制渲染后的 HTML</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="segmented-control" role="group" aria-label="视图模式">
+          <button class="seg-btn" data-mode="edit" title="纯编辑模式 (Ctrl+1)">编辑</button>
+          <button class="seg-btn active" data-mode="split" title="分栏实时预览 (Ctrl+2)">分栏</button>
+          <button class="seg-btn" data-mode="read" title="沉浸阅读模式 (Ctrl+3)">阅读</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-command-palette" class="icon-btn" title="命令面板 / 快速切换 (Ctrl+Shift+P / Ctrl+E)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </button>
+        <button id="btn-daily-note" class="icon-btn" title="每日笔记 (Ctrl+Shift+T)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
+        <button id="btn-open-graph" class="icon-btn" title="知识图谱 (Ctrl+G)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.6" y1="7.5" x2="10.5" y2="15.3"/><line x1="15.4" y1="7.5" x2="13.5" y2="15.3"/><line x1="9" y1="6" x2="15" y2="6"/></svg>
+        </button>
+        <button id="btn-bookmark" class="icon-btn" title="收藏 / 取消星标当前文档">☆</button>
+        <button id="btn-zen-mode" class="icon-btn" title="禅模式 / 专注写作 (Ctrl+Shift+Z)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+        <button id="btn-find" class="icon-btn" title="查找与替换 (Ctrl+F)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button id="btn-quick-theme" class="icon-btn" title="快速切换明暗主题">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="btn-settings" class="top-btn" title="偏好设置 (Ctrl+,)">⚙ 设置</button>
+      </div>
+    </header>
+
+    <!-- 多标签页栏 -->
+    <div class="tabbar" id="tabbar">
+      <div class="tabs-scroll" id="tabs-container"></div>
+      <button id="btn-new-tab" class="tab-add-btn" title="新建标签页 (Ctrl+N)">+</button>
+    </div>
+
+    <!-- Markdown 快捷格式工具栏 -->
+    <div class="format-toolbar" id="format-toolbar">
+      <div class="fmt-group">
+        <button class="fmt-btn" data-action="h1" title="一级标题">H1</button>
+        <button class="fmt-btn" data-action="h2" title="二级标题">H2</button>
+        <button class="fmt-btn" data-action="h3" title="三级标题">H3</button>
+      </div>
+      <div class="fmt-sep"></div>
+      <div class="fmt-group">
+        <button class="fmt-btn" data-action="bold" title="粗体 (Ctrl+Shift+B)"><b>B</b></button>
+        <button class="fmt-btn" data-action="italic" title="斜体 (Ctrl+I)"><i>I</i></button>
+        <button class="fmt-btn" data-action="strike" title="删除线"><s>S</s></button>
+        <button class="fmt-btn" data-action="highlight" title="文字高亮">==高==</button>
+      </div>
+      <div class="fmt-sep"></div>
+      <div class="fmt-group">
+        <button class="fmt-btn" data-action="inline-code" title="行内代码">`代码`</button>
+        <div class="dropdown">
+          <button id="btn-code-block-menu" class="fmt-btn" title="插入代码块">代码块 ▾</button>
+          <div id="code-lang-dropdown" class="dropdown-menu hidden">
+            <button class="dropdown-item" data-code-lang="javascript">JavaScript</button>
+            <button class="dropdown-item" data-code-lang="typescript">TypeScript</button>
+            <button class="dropdown-item" data-code-lang="python">Python</button>
+            <button class="dropdown-item" data-code-lang="cpp">C / C++</button>
+            <button class="dropdown-item" data-code-lang="csharp">C#</button>
+            <button class="dropdown-item" data-code-lang="java">Java</button>
+            <button class="dropdown-item" data-code-lang="go">Go</button>
+            <button class="dropdown-item" data-code-lang="rust">Rust</button>
+            <button class="dropdown-item" data-code-lang="html">HTML</button>
+            <button class="dropdown-item" data-code-lang="css">CSS</button>
+            <button class="dropdown-item" data-code-lang="json">JSON</button>
+            <button class="dropdown-item" data-code-lang="sql">SQL</button>
+            <button class="dropdown-item" data-code-lang="bash">Bash / Shell</button>
+            <button class="dropdown-item" data-code-lang="powershell">PowerShell</button>
+            <button class="dropdown-item" data-code-lang="yaml">YAML</button>
+            <button class="dropdown-item" data-code-lang="st">PLC ST</button>
+          </div>
+        </div>
+      </div>
+      <div class="fmt-sep"></div>
+      <div class="fmt-group">
+        <button class="fmt-btn" data-action="ul" title="无序列表">• 列表</button>
+        <button class="fmt-btn" data-action="ol" title="有序列表">1. 列表</button>
+        <button class="fmt-btn" data-action="task" title="任务清单">☑ 任务</button>
+        <button class="fmt-btn" data-action="quote" title="引用块">❝ 引用</button>
+        <button class="fmt-btn" data-action="callout" title="提示信息块">💡 提示块</button>
+      </div>
+      <div class="fmt-sep"></div>
+      <div class="fmt-group">
+        <button class="fmt-btn" data-action="link" title="插入链接 (Ctrl+K)">🔗 链接</button>
+        <button class="fmt-btn" data-action="wikilink" title="插入双链 [[笔记]]">[[]] 双链</button>
+        <button class="fmt-btn" data-action="image" title="插入本地图片">🖼 图片</button>
+        <button class="fmt-btn" data-action="table" title="可视化创建表格">⊞ 表格</button>
+        <button class="fmt-btn" data-action="format-tables" title="美化文档中的所有表格">⊞↻</button>
+        <button class="fmt-btn" data-action="math" title="插入 LaTeX 公式块">∑ 公式</button>
+        <button class="fmt-btn" data-action="diagram" title="插入 Mermaid 图表">◇ 图表</button>
+        <div class="dropdown">
+          <button id="btn-template-menu" class="fmt-btn" title="插入文档模板">📋 模板 ▾</button>
+          <div id="template-dropdown" class="dropdown-menu hidden">
+            <button class="dropdown-item" data-tpl="daily">每日复盘</button>
+            <button class="dropdown-item" data-tpl="meeting">会议纪要</button>
+            <button class="dropdown-item" data-tpl="reading">读书笔记</button>
+            <button class="dropdown-item" data-tpl="tech">技术方案</button>
+            <button class="dropdown-item" data-tpl="weekly">项目周报</button>
+          </div>
+        </div>
+        <button class="fmt-btn" data-action="toc" title="插入 [TOC] 目录">目录</button>
+        <button class="fmt-btn" data-action="hr" title="分割线">—</button>
+      </div>
+    </div>
+
+    <!-- 主工作区 -->
+    <div class="workspace">
+      <!-- 左侧边栏 -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-tabs">
+          <button class="sb-tab active" data-panel="files" title="工作区文件">文件</button>
+          <button class="sb-tab" data-panel="search" title="全工作区搜索 (Ctrl+Shift+F)">搜索</button>
+          <button class="sb-tab" data-panel="outline" title="文档大纲">大纲</button>
+          <button class="sb-tab" data-panel="links" title="反向链接与出链">双链</button>
+          <button class="sb-tab" data-panel="tags" title="全局标签">标签</button>
+          <button class="sb-tab" data-panel="recent" title="收藏与最近打开">收藏</button>
+        </div>
+
+        <!-- 文件树面板 -->
+        <div id="panel-files" class="sb-panel active">
+          <div class="sb-toolbar">
+            <span id="workspace-title" class="ws-title" title="当前工作区">未打开工作区</span>
+            <div class="sb-actions">
+              <button id="btn-ws-new-file" class="mini-btn" title="新建 Markdown 文件">+📄</button>
+              <button id="btn-ws-new-folder" class="mini-btn" title="新建文件夹">+📁</button>
+              <button id="btn-ws-refresh" class="mini-btn" title="刷新目录">↻</button>
+            </div>
+          </div>
+          <div class="sb-search-wrap">
+            <input id="file-filter-input" type="text" placeholder="筛选文件名..." autocomplete="off">
+          </div>
+          <div id="file-tree" class="file-tree">
+            <div class="empty-hint">
+              <p>点击顶部「工作区」打开本地文件夹</p>
+              <button id="btn-empty-open-folder" class="btn-outline">选择文件夹</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 全工作区全文搜索面板 -->
+        <div id="panel-search" class="sb-panel">
+          <div class="sb-toolbar">
+            <span class="ws-title">全工作区搜索</span>
+            <span id="ws-search-count" class="badge-muted">0</span>
+          </div>
+          <div class="sb-search-wrap ws-search-row">
+            <input id="ws-search-input" type="text" placeholder="搜索所有笔记内容..." autocomplete="off">
+            <button id="btn-ws-search-case" class="mini-toggle" title="区分大小写">Aa</button>
+            <button id="btn-ws-search-regex" class="mini-toggle" title="正则表达式">.*</button>
+          </div>
+          <div id="ws-search-results" class="search-results">
+            <div class="empty-hint"><p>输入关键词搜索工作区内的全部文档</p></div>
+          </div>
+        </div>
+
+        <!-- 大纲面板 -->
+        <div id="panel-outline" class="sb-panel">
+          <div class="sb-toolbar">
+            <span class="ws-title">文档目录大纲</span>
+            <span id="outline-count" class="badge-muted">0</span>
+          </div>
+          <div id="outline-list" class="outline-list">
+            <div class="empty-hint"><p>当前文档暂无标题</p></div>
+          </div>
+        </div>
+
+        <!-- 反向链接与出链面板 -->
+        <div id="panel-links" class="sb-panel">
+          <div class="sb-toolbar">
+            <span class="ws-title">双向链接关系</span>
+            <button id="btn-open-local-graph" class="mini-btn-text" title="打开局部关系图谱">局部图谱</button>
+          </div>
+          <div class="links-scroll">
+            <div class="links-section-title">反向链接 (引用当前文档) <span id="backlinks-count" class="badge-muted">0</span></div>
+            <div id="backlinks-list" class="links-list">
+              <div class="empty-hint compact"><p>暂无反向链接</p></div>
+            </div>
+            <div class="links-section-title">出链 (当前文档引用) <span id="outlinks-count" class="badge-muted">0</span></div>
+            <div id="outlinks-list" class="links-list">
+              <div class="empty-hint compact"><p>当前文档暂无出链</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 全局标签面板 -->
+        <div id="panel-tags" class="sb-panel">
+          <div class="sb-toolbar">
+            <span class="ws-title">全局标签</span>
+            <button id="btn-clear-tag-filter" class="mini-btn hidden" title="清除标签筛选">清除</button>
+          </div>
+          <div id="tags-cloud" class="tags-cloud">
+            <div class="empty-hint compact"><p>工作区暂无标签</p></div>
+          </div>
+          <div id="tag-files-list" class="tag-files-list"></div>
+        </div>
+
+        <!-- 收藏与最近文件面板 -->
+        <div id="panel-recent" class="sb-panel">
+          <div class="sb-toolbar">
+            <span class="ws-title">星标收藏</span>
+            <span id="bookmarks-count" class="badge-muted">0</span>
+          </div>
+          <div id="bookmarks-list" class="bookmarks-list">
+            <div class="empty-hint compact"><p>点击右上角 ☆ 收藏当前文档</p></div>
+          </div>
+          <div class="sb-toolbar">
+            <span class="ws-title">最近打开</span>
+            <button id="btn-clear-recent" class="mini-btn" title="清空最近记录">清空</button>
+          </div>
+          <div id="recent-list" class="recent-list">
+            <div class="empty-hint compact"><p>暂无最近打开的文档</p></div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="sidebar-resizer" class="resizer-v" title="拖动调整侧边栏宽度"></div>
+
+      <!-- 编辑 + 预览主体 -->
+      <main id="main-panes" class="main-panes mode-split">
+        <!-- 查找与替换浮层（提升至 main-panes 层，兼容编辑/分栏/阅读三模式） -->
+        <div id="find-bar" class="find-bar hidden">
+          <div class="find-row">
+            <input id="find-input" type="text" placeholder="查找内容..." autocomplete="off">
+            <span id="find-status" class="find-status">0/0</span>
+            <button id="btn-find-case" class="mini-toggle" title="区分大小写">Aa</button>
+            <button id="btn-find-regex" class="mini-toggle" title="正则表达式">.*</button>
+            <button id="btn-find-prev" class="mini-btn" title="上一个 (Shift+Enter)">↑</button>
+            <button id="btn-find-next" class="mini-btn" title="下一个 (Enter)">↓</button>
+            <button id="btn-find-close" class="mini-btn" title="关闭 (Esc)">✕</button>
+          </div>
+          <div class="find-row find-replace-row">
+            <input id="replace-input" type="text" placeholder="替换为..." autocomplete="off">
+            <button id="btn-replace-one" class="mini-btn-text">替换</button>
+            <button id="btn-replace-all" class="mini-btn-text">全部替换</button>
+          </div>
+        </div>
+
+        <!-- 编辑器区域 -->
+        <section id="editor-pane" class="editor-pane">
+          <!-- 外部修改提示横幅 -->
+          <div id="external-change-banner" class="external-banner hidden">
+            <span>检测到该文件已被外部程序修改，是否重新加载最新内容？</span>
+            <div class="external-banner-ops">
+              <button id="btn-ext-reload" class="mini-btn-text primary">重新加载</button>
+              <button id="btn-ext-ignore" class="mini-btn-text">忽略</button>
+            </div>
+          </div>
+
+          <div class="editor-container">
+            <div id="editor-gutter" class="editor-gutter" aria-hidden="true">1</div>
+            <textarea id="editor-textarea" class="editor-textarea" spellcheck="false" placeholder="在此输入 Markdown 内容，支持直接拖入 .md 文件或 Ctrl+V 粘贴截图..."></textarea>
+          </div>
+        </section>
+
+        <!-- 中间分隔条 -->
+        <div id="pane-resizer" class="resizer-v" title="拖动调整编辑与预览比例"></div>
+
+        <!-- 预览区域 -->
+        <section id="preview-pane" class="preview-pane">
+          <article id="preview-content" class="markdown-body"></article>
+        </section>
+      </main>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span id="status-path" class="status-item status-path" title="当前文件路径">未命名文档</span>
+        <span id="status-autosave" class="status-item status-muted"></span>
+      </div>
+      <div class="status-right">
+        <span id="status-cursor" class="status-item">行 1, 列 1</span>
+        <span id="status-words" class="status-item">0 字</span>
+        <span id="status-readtime" class="status-item">约 1 分钟</span>
+        <button id="btn-status-sync" class="status-btn active" title="点击开关编辑与预览同步滚动">同步滚动: 开</button>
+        <button id="btn-status-wrap" class="status-btn active" title="点击开关自动换行">自动换行: 开</button>
+        <span id="status-encoding" class="status-item" title="当前文件检测编码">UTF-8</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-dialog settings-dialog">
+      <div class="modal-header">
+        <h2 id="settings-title">偏好设置</h2>
+        <button id="btn-close-settings" class="icon-btn" title="关闭">✕</button>
+      </div>
+      <div class="settings-body">
+        <nav class="settings-nav">
+          <button class="snav-item active" data-stab="appearance">🎨 外观与主题</button>
+          <button class="snav-item" data-stab="editor">✏️ 编辑器</button>
+          <button class="snav-item" data-stab="preview">📖 阅读与渲染</button>
+          <button class="snav-item" data-stab="files">💾 文件与保存</button>
+          <button class="snav-item" data-stab="shortcuts">⌨️ 快捷键</button>
+        </nav>
+
+        <div class="settings-content">
+          <!-- 外观与主题 -->
+          <div class="stab-pane active" data-stab-pane="appearance">
+            <h3>界面主题</h3>
+            <div class="theme-grid" id="ui-theme-picker">
+              <button class="theme-card" data-theme-val="light"><span class="swatch swatch-light"></span><span>浅色简洁</span></button>
+              <button class="theme-card" data-theme-val="dark"><span class="swatch swatch-dark"></span><span>深色暗夜</span></button>
+              <button class="theme-card" data-theme-val="sepia"><span class="swatch swatch-sepia"></span><span>护眼羊皮纸</span></button>
+              <button class="theme-card" data-theme-val="ocean"><span class="swatch swatch-ocean"></span><span>极客深蓝</span></button>
+              <button class="theme-card" data-theme-val="github"><span class="swatch swatch-github"></span><span>经典 GitHub</span></button>
+            </div>
+
+            <h3>代码高亮配色</h3>
+            <div class="setting-row">
+              <label for="set-code-theme">代码块主题</label>
+              <select id="set-code-theme">
+                <option value="onedark">Atom One Dark（深色默认）</option>
+                <option value="github-light">GitHub Light（浅色清爽）</option>
+                <option value="monokai">Monokai（经典高对比）</option>
+                <option value="nord">Nord（北欧冷灰）</option>
+                <option value="dracula">Dracula（德古拉紫）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 编辑器 -->
+          <div class="stab-pane" data-stab-pane="editor">
+            <h3>编辑器排版</h3>
+            <div class="setting-row">
+              <label for="set-editor-font">编辑字体</label>
+              <select id="set-editor-font">
+                <option value="'Cascadia Code', 'JetBrains Mono', Consolas, 'Microsoft YaHei', monospace">Cascadia / Consolas（等宽推荐）</option>
+                <option value="'JetBrains Mono', Consolas, 'Microsoft YaHei', monospace">JetBrains Mono</option>
+                <option value="Consolas, 'Courier New', 'Microsoft YaHei', monospace">Consolas 经典</option>
+                <option value="'Microsoft YaHei UI', 'Segoe UI', sans-serif">微软雅黑（非等宽写作）</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="set-editor-size">编辑字号 (<span id="val-editor-size">15</span>px)</label>
+              <input id="set-editor-size" type="range" min="12" max="24" step="1">
+            </div>
+            <div class="setting-row">
+              <label for="set-editor-lh">编辑行高 (<span id="val-editor-lh">1.7</span>)</label>
+              <input id="set-editor-lh" type="range" min="1.3" max="2.2" step="0.1">
+            </div>
+            <div class="setting-row">
+              <label for="set-tab-size">Tab 缩进空格数</label>
+              <select id="set-tab-size">
+                <option value="2">2 空格</option>
+                <option value="4">4 空格</option>
+              </select>
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-line-numbers">显示编辑器行号</label>
+              <input id="set-line-numbers" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-word-wrap">开启自动换行</label>
+              <input id="set-word-wrap" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-smart-enter">列表回车智能续行</label>
+              <input id="set-smart-enter" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-typewriter">打字机模式（光标行居中）</label>
+              <input id="set-typewriter" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-autopair">括号与符号自动配对</label>
+              <input id="set-autopair" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-slash-complete">启用 / 斜杠命令与 [[ 双链补全</label>
+              <input id="set-slash-complete" type="checkbox">
+            </div>
+          </div>
+
+          <!-- 阅读与渲染 -->
+          <div class="stab-pane" data-stab-pane="preview">
+            <h3>阅读排版</h3>
+            <div class="setting-row">
+              <label for="set-preview-font">阅读字体</label>
+              <select id="set-preview-font">
+                <option value="'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif">系统无衬线（微软雅黑 / Segoe UI）</option>
+                <option value="Georgia, 'Noto Serif SC', 'Songti SC', serif">衬线书卷风（宋体 / Georgia）</option>
+                <option value="'LXGW WenKai', 'KaiTi', 'Microsoft YaHei', serif">楷体人文风</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="set-preview-size">阅读字号 (<span id="val-preview-size">16</span>px)</label>
+              <input id="set-preview-size" type="range" min="13" max="24" step="1">
+            </div>
+            <div class="setting-row">
+              <label for="set-preview-width">阅读最大宽度</label>
+              <select id="set-preview-width">
+                <option value="740px">紧凑专注 (740px)</option>
+                <option value="900px">标准舒适 (900px)</option>
+                <option value="1120px">宽屏展示 (1120px)</option>
+                <option value="100%">铺满容器 (100%)</option>
+              </select>
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-code-ln">代码块显示行号</label>
+              <input id="set-code-ln" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-sync-scroll">编辑与预览同步滚动</label>
+              <input id="set-sync-scroll" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-interactive-tasks">预览区点击任务框同步修改源码</label>
+              <input id="set-interactive-tasks" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-enable-math">渲染 LaTeX 数学公式（离线 MathML）</label>
+              <input id="set-enable-math" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-enable-diagrams">渲染 Mermaid 图表（流程图 / 时序图 / 饼图）</label>
+              <input id="set-enable-diagrams" type="checkbox">
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-enable-wikilinks">支持 [[双链]]、![[嵌入]] 与 #标签</label>
+              <input id="set-enable-wikilinks" type="checkbox">
+            </div>
+          </div>
+
+          <!-- 文件与保存 -->
+          <div class="stab-pane" data-stab-pane="files">
+            <h3>自动保存与恢复</h3>
+            <div class="setting-row toggle-row">
+              <label for="set-autosave">开启自动保存（仅对已存盘文件生效）</label>
+              <input id="set-autosave" type="checkbox">
+            </div>
+            <div class="setting-row">
+              <label for="set-autosave-interval">自动保存间隔</label>
+              <select id="set-autosave-interval">
+                <option value="5">每 5 秒</option>
+                <option value="15">每 15 秒</option>
+                <option value="30">每 30 秒</option>
+                <option value="60">每 60 秒</option>
+              </select>
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="set-restore-session">启动时自动恢复上次工作区</label>
+              <input id="set-restore-session" type="checkbox">
+            </div>
+            <div class="setting-divider"></div>
+            <div class="setting-row">
+              <label>重置所有偏好设置</label>
+              <button id="btn-reset-settings" class="btn-danger-outline">恢复默认设置</button>
+            </div>
+          </div>
+
+          <!-- 快捷键一览 -->
+          <div class="stab-pane" data-stab-pane="shortcuts">
+            <h3>常用快捷键</h3>
+            <table class="shortcut-table">
+              <tbody>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>新建文档标签页</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>O</kbd></td><td>打开本地 Markdown 文件</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd></td><td>打开文件夹作为工作区</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>保存当前文档</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>另存为</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>W</kbd></td><td>关闭当前标签页</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>显示 / 隐藏左侧边栏</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>切换 纯编辑 / 分栏 / 纯阅读 模式</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>当前文档查找与替换</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td><td>全工作区全文搜索</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>打开命令面板</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>快速切换工作区笔记</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>G</kbd></td><td>打开交互式知识图谱</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td>打开 / 创建每日笔记</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td><td>切换禅模式（专注写作）</td></tr>
+                <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>上下移动当前行</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd></td><td>复制当前行</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd></td><td>删除当前行</td></tr>
+                <tr><td><kbd>/</kbd> / <kbd>[[</kbd></td><td>斜杠命令菜单 / 双链自动补全</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Tab</kbd></td><td>循环切换标签页</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></td><td>加粗选中文字</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td><td>斜体选中文字</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>插入超链接</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>粘贴剪贴板截图并自动保存到 assets/</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>打印 / 导出 PDF</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>,</kbd></td><td>打开偏好设置</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用输入/确认弹窗 -->
+  <div id="dialog-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog small-dialog">
+      <div class="modal-header">
+        <h3 id="dialog-title">提示</h3>
+        <button id="dialog-close-x" class="icon-btn">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p id="dialog-message"></p>
+        <input id="dialog-input" class="dialog-input hidden" type="text" autocomplete="off">
+      </div>
+      <div class="dialog-footer">
+        <button id="dialog-cancel" class="top-btn">取消</button>
+        <button id="dialog-ok" class="btn-primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拖放提示遮罩 -->
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <div class="drop-box">松开鼠标以打开 Markdown 文件</div>
+  </div>
+
+  <!-- 禅模式退出悬浮按钮 -->
+  <button id="zen-exit-btn" class="zen-exit-btn hidden" title="退出禅模式 (Esc)">退出禅模式</button>
+
+  <!-- 命令面板 / 快速切换器 -->
+  <div id="command-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog command-dialog">
+      <div class="cmd-input-wrap">
+        <input id="command-input" type="text" placeholder="输入笔记名快速切换，或输入 > 搜索命令..." autocomplete="off">
+      </div>
+      <div id="command-list" class="command-list"></div>
+      <div class="cmd-footer">↑↓ 选择 · Enter 执行 · Esc 关闭 · 前缀 > 切换命令模式</div>
+    </div>
+  </div>
+
+  <!-- 交互式知识图谱弹窗 -->
+  <div id="graph-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog graph-dialog">
+      <div class="modal-header">
+        <h2 id="graph-title">知识图谱</h2>
+        <div class="graph-toolbar">
+          <div class="segmented-control">
+            <button class="seg-btn active" data-graph-mode="global">全局</button>
+            <button class="seg-btn" data-graph-mode="local">局部</button>
+          </div>
+          <label class="graph-check"><input id="graph-show-orphans" type="checkbox" checked> 显示孤立节点</label>
+          <input id="graph-filter-input" class="graph-filter" type="text" placeholder="过滤节点/标签..." autocomplete="off">
+          <button id="btn-graph-reset" class="mini-btn-text">重置视角</button>
+          <button id="btn-close-graph" class="icon-btn" title="关闭">✕</button>
+        </div>
+      </div>
+      <div class="graph-canvas-wrap">
+        <canvas id="graph-canvas"></canvas>
+      </div>
+      <div class="graph-legend">拖拽节点可固定 · 滚轮缩放 · 拖动空白平移 · 点击节点打开或创建笔记</div>
+    </div>
+  </div>
+
+  <!-- 可视化表格创建弹窗 -->
+  <div id="table-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog small-dialog">
+      <div class="modal-header">
+        <h3>创建 Markdown 表格</h3>
+        <button id="btn-close-table-modal" class="icon-btn">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="setting-row">
+          <label for="table-rows-input">数据行数</label>
+          <input id="table-rows-input" class="dialog-input num-input" type="number" min="1" max="30" value="3">
+        </div>
+        <div class="setting-row">
+          <label for="table-cols-input">列数</label>
+          <input id="table-cols-input" class="dialog-input num-input" type="number" min="1" max="12" value="3">
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button id="btn-table-cancel" class="top-btn">取消</button>
+        <button id="btn-table-insert" class="btn-primary">插入表格</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 光标随动自动补全浮层 (/ 与 [[) -->
+  <div id="autocomplete-popup" class="autocomplete-popup hidden"></div>
+
+  <!-- 图片灯箱放大浮层 -->
+  <div id="image-lightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="图片预览">
+    <button id="lightbox-close" class="lightbox-close" title="关闭 (Esc)">✕</button>
+    <img id="lightbox-img" src="" alt="放大预览">
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/highlighter.js"></script>
+  <script src="/js/math.js"></script>
+  <script src="/js/diagram.js"></script>
+  <script src="/js/graph.js"></script>
+  <script src="/js/markdown.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

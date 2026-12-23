@@ -1,0 +1,90 @@
+2026-12-23 03:31:31.465: [INFO] CurrentProfilePath: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 03:31:31.465: [INFO] Profiles total count: 1
+2026-12-23 03:31:31.465: [INFO] Profile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=null
+2026-12-23 03:31:31.465: [INFO] LastUsedProfileDir: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 03:31:31.465: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 03:31:31.465: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 03:31:31.465: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 03:31:31.465: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 03:31:31.481: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-23 03:32:18.108: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 03:58:59.805: [INFO] CurrentProfilePath: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 03:58:59.805: [INFO] Profiles total count: 1
+2026-12-23 03:58:59.805: [INFO] Profile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T03:32:17.881Z
+2026-12-23 03:58:59.805: [INFO] LastUsedProfileDir: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 03:58:59.805: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T03:32:17.881Z
+2026-12-23 03:58:59.805: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 03:58:59.805: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 03:58:59.805: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 03:58:59.805: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 03:59:04.673: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 03:59:33.069: [INFO] CurrentProfilePath: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 03:59:33.069: [INFO] Profiles total count: 1
+2026-12-23 03:59:33.069: [INFO] Profile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T03:58:59.924Z
+2026-12-23 03:59:33.069: [INFO] LastUsedProfileDir: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 03:59:33.069: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T03:58:59.924Z
+2026-12-23 03:59:33.069: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 03:59:33.069: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 03:59:33.069: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 03:59:33.069: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 04:00:42.202: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 04:35:02.281: [INFO] CurrentProfilePath: e:\MarkdownY\data\edge-profile\Default
+2026-12-23 04:35:02.281: [INFO] Profiles total count: 1
+2026-12-23 04:35:02.281: [INFO] Profile: name=用户配置 1 path=e:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T04:00:07.474Z
+2026-12-23 04:35:02.281: [INFO] LastUsedProfileDir: e:\MarkdownY\data\edge-profile\Default
+2026-12-23 04:35:02.281: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=e:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T04:00:07.474Z
+2026-12-23 04:35:02.281: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 04:35:02.281: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 04:35:02.281: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 04:35:02.281: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 04:35:36.145: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 04:35:45.747: [INFO] CurrentProfilePath: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 04:35:45.747: [INFO] Profiles total count: 1
+2026-12-23 04:35:45.747: [INFO] Profile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T04:35:28.426Z
+2026-12-23 04:35:45.747: [INFO] LastUsedProfileDir: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 04:35:45.747: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T04:35:28.426Z
+2026-12-23 04:35:45.747: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 04:35:45.747: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 04:35:45.747: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 04:35:45.747: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 04:37:21.351: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:35:55.402: [INFO] CurrentProfilePath: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:35:55.402: [INFO] Profiles total count: 1
+2026-12-23 05:35:55.402: [INFO] Profile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T04:36:56.481Z
+2026-12-23 05:35:55.402: [INFO] LastUsedProfileDir: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:35:55.402: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T04:36:56.481Z
+2026-12-23 05:35:55.402: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 05:35:55.402: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 05:35:55.402: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 05:35:55.402: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:39:05.887: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:40:15.288: [INFO] CurrentProfilePath: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:40:15.288: [INFO] Profiles total count: 1
+2026-12-23 05:40:15.288: [INFO] Profile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T05:39:05.685Z
+2026-12-23 05:40:15.288: [INFO] LastUsedProfileDir: E:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:40:15.288: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=E:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T05:39:05.685Z
+2026-12-23 05:40:15.288: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 05:40:15.288: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 05:40:15.288: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 05:40:15.288: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:40:45.657: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:55:35.222: [INFO] CurrentProfilePath: e:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:55:35.222: [INFO] Profiles total count: 1
+2026-12-23 05:55:35.222: [INFO] Profile: name=用户配置 1 path=e:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T05:40:15.412Z
+2026-12-23 05:55:35.222: [INFO] LastUsedProfileDir: e:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:55:35.222: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=e:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T05:40:15.412Z
+2026-12-23 05:55:35.222: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 05:55:35.222: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 05:55:35.222: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 05:55:35.222: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:57:23.214: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:59:01.680: [INFO] CurrentProfilePath: e:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:59:01.680: [INFO] Profiles total count: 1
+2026-12-23 05:59:01.680: [INFO] Profile: name=用户配置 1 path=e:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T05:57:22.475Z
+2026-12-23 05:59:01.680: [INFO] LastUsedProfileDir: e:\MarkdownY\data\edge-profile\Default
+2026-12-23 05:59:01.680: [INFO] MostRecentlyActiveProfile: name=用户配置 1 path=e:\MarkdownY\data\edge-profile\Default lastActive=2026-12-23T05:57:22.475Z
+2026-12-23 05:59:01.680: [INFO] OnDoneLoading sync enabled: 0
+2026-12-23 05:59:01.680: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-23 05:59:01.680: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-23 05:59:01.680: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-23 05:59:35.089: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

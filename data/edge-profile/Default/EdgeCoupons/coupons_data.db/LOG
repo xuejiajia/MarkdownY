@@ -1,0 +1,6 @@
+2026/12/23-13:59:04.895 8500 Reusing MANIFEST e:\MarkdownY\data\edge-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/12/23-13:59:04.897 8500 Recovering log #26
+2026/12/23-13:59:04.897 8500 Reusing old log e:\MarkdownY\data\edge-profile\Default\EdgeCoupons/coupons_data.db/000026.log 
+2026/12/23-13:59:04.977 8af0 Level-0 table #30: started
+2026/12/23-13:59:04.983 8af0 Level-0 table #30: 683376 bytes OK
+2026/12/23-13:59:04.985 8af0 Delete type=0 #26
